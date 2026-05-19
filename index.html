@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard Api</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/WEATHER__DASHBOARD/script.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="visually-hidden skip-link">Skip to main content</a>
+    <header class="header wrapper">
+      <div class="header__wrapper">
+        <a class="header__homelink" href="/">
+          <img
+            class="header__logo"
+            src="/WEATHER__DASHBOARD/img/sun.png"
+            alt="Weather Now Home"
+            width="128"
+            height="128"
+          />
+          <p>Weather Now</p>
+        </a>
+        <select class="header__dropdown" name="units" id="units">
+          <option value="metric">°C</option>
+          <option value="imperial">°F</option>
+        </select>
+      </div>
+    </header>
+    <main id="main" class="main wrapper">
+      <section class="hero">
+        <div class="hero__content">
+          <h1 class="hero__title">What does the Weather Look Like Today?</h1>
+          <div class="hero__search">
+            <input
+              class="hero__textbox"
+              type="text"
+              name="searxh"
+              id="search"
+              placeholder="Search for a place"
+            />
+            <button class="hero__button" type="submit">Search</button>
+          </div>
+        </div>
+      </section>
+      <div class="recent">
+        <h3 class="recent__title">Recent Searches</h3>
+
+        <div class="recent__cities"></div>
+      </div>
+
+      <section class="current">
+        <h2 class="visually-hidden">Current Location Weather</h2>
+
+        <div class="current__weather">
+          <div class="current__location">
+            <div class="current__city">Berlin, Germany</div>
+            <div class="current__date">Tuesday, Aug 5, 2025</div>
+          </div>
+          <div class="current__info">
+            <img
+              src="/WEATHER__DASHBOARD/img/sun.png"
+              alt=""
+              width="128"
+              height="128"
+              class="current__icon"
+            />
+
+            <div class="current__temp"><span></span>&deg;</div>
+          </div>
+        </div>
+
+        <div class="current__conditions">
+          <div class="card current__condition">
+            <p class="current__condtion-title">Feels Like</p>
+            <p id="feelsLike" class="current__condition-value">18&deg;</p>
+          </div>
+          <div class="card current__condition">
+            <p class="current__condtion-title">Humidity</p>
+            <p id="humidity" class="current__condition-value">46%</p>
+          </div>
+          <div class="card current__condition">
+            <p class="current__condtion-title">Wind</p>
+            <p id="wind" class="current__condition-value">14 km/h</p>
+          </div>
+          <div class="card current__condition">
+            <p class="current__condtion-title">Precipitation</p>
+            <p id="precipitation" class="current__condition-value">0 mm</p>
+          </div>
+        </div>
+      </section>
+      <section class="daily">
+        <h2 class="section__title daily__title">Daily Forecast</h2>
+        <div class="daily__forecast">
+          <!-- <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div> -->
+          <!-- <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div>
+            <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div>
+            <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div>
+            <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div>
+            <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div>
+            <div class="daily__day card">
+              <p class="daily__day-title">Tue</p>
+              <img
+                src="/WEATHER__DASHBOARD/img/rainy-day.png"
+                class="daily__day-image"
+                alt=""
+                width="128"
+                height="128"
+              />
+              <div class="daily__day-temps">
+                <p class="daily__day-high">20&deg;</p>
+                <p class="daily__day-low">14&deg;</p>
+              </div>
+            </div> -->
+        </div>
+      </section>
+
+      <!-- <section class="hourly">
+          <div class="hourly__content">
+            <div class="hourly__header">
+              <h2 class="section__title hourly__title">Hourly Forecast</h2>
+
+              <select name="hourly__select" id="hourlyDay">
+                <option class="hourly__select-day" value="">Tuesday</option>
+              </select>
+            </div>
+            <div class="hourly__hours">
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+              <div class="hourly__hour">
+                <img
+                  src="/WEATHER__DASHBOARD/img/sun.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="hourly__hour-icon"
+                />
+                <p class="hourly__hour-time">3 PM</p>
+                <p class="hourly__hour-temp">20&deg;</p>
+              </div>
+            </div>
+          </div>
+        </section> -->
+    </main>
+  </body>
+</html>
